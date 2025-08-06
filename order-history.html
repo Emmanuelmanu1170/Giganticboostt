@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Order History</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 40px;
+      background-color: #f2f2f2;
+    }
+    h2 {
+      text-align: center;
+      margin-bottom: 30px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: white;
+    }
+    th, td {
+      padding: 12px;
+      border: 1px solid #ccc;
+      text-align: left;
+    }
+    th {
+      background-color: #1e90ff;
+      color: white;
+    }
+    .no-orders {
+      text-align: center;
+      margin-top: 30px;
+      font-size: 18px;
+      color: #666;
+    }
+    .back-home {
+      display: block;
+      margin: 30px auto 0;
+      text-align: center;
+      text-decoration: none;
+      padding: 12px 24px;
+      background-color: #1e90ff;
+      color: white;
+      border-radius: 5px;
+      width: fit-content;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+  <h2>📋 Your Order History</h2>
+
+  <table id="orderTable">
+    <thead>
+      <tr>
+        <th>Order ID</th>
+        <th>Service</th>
+        <th>Quantity</th>
+        <th>Price</th>
+        <th>Date</th>
+        <th>Status</th>
+      </tr>
+    </thead>
+    <tbody id="orderBody"></tbody>
+  </table>
+
+  <p id="noOrders" class="no-orders" style="display: none;">No orders found.</p>
+
+  <!-- ✅ Link updated to index.html -->
+  <a href="index.html" class="back-home">⬅ Back to Homepage</a>
+
+  <script>
+    // Check if user is logged in
+    const user = localStorage.getItem("loggedInUser");
+    if (!user) {
+      alert("Please login first.");
+      window.location.href = "login.html";
+    }
+
+    const orders = JSON.parse(localStorage.getItem("userOrders")) || [];
+    const tbody = document.getElementById("orderBody");
+    const noOrdersText = document.getElementById("noOrders");
+
+    if (orders.length === 0) {
+      document.getElementById("orderTable").style.display = "none";
+      noOrdersText.style.display = "block";
+    } else {
+      orders.forEach(order => {
+        const row = document.createElement("tr");
+        row.innerHTML = `
+          <td>${order.id}</td>
+          <td>${order.service}</td>
+          <td>${order.quantity}</td>
+          <td>${order.price}</td>
+          <td>${order.date}</td>
+          <td>${order.status}</td>
+        `;
+        tbody.appendChild(row);
+      });
+    }
+  </script>
+</body>
+</html>

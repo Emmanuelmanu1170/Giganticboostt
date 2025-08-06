@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Home - Gigantic Digital</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #eef2f7;
+      padding: 40px;
+      text-align: center;
+    }
+    .container {
+      max-width: 600px;
+      margin: auto;
+      background: white;
+      padding: 30px;
+      border-radius: 12px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    }
+    h2 {
+      color: #333;
+    }
+    .logout-btn {
+      margin-top: 30px;
+      background: #dc3545;
+      color: white;
+      padding: 12px 20px;
+      border: none;
+      border-radius: 8px;
+      font-size: 16px;
+      cursor: pointer;
+    }
+    .logout-btn:hover {
+      background: #c82333;
+    }
+    .nav-links {
+      margin-top: 20px;
+    }
+    .nav-links a {
+      text-decoration: none;
+      color: #007bff;
+      margin: 0 10px;
+      font-weight: bold;
+    }
+    .nav-links a:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>Welcome, <span id="username"></span>! 👋</h2>
+    <p>This is your dashboard. Start placing your orders or check your order history.</p>
+
+    <div class="nav-links">
+      <a href="order.html">Place Order</a>
+      
+   
+  
+  
+</a>
+      </a>
+    </div>
+
+    <button class="logout-btn" onclick="logout()">Logout</button>
+  </div>
+
+  <script>
+    
+    // Check if user is logged in
+    const userEmail = localStorage.getItem("loggedInUser");
+    const users = JSON.parse(localStorage.getItem("users")) || [];
+
+    if (!userEmail) {
+      alert("Please login first.");
+      window.location.href = "login.html";
+    } else {
+      const currentUser = users.find(user => user.email === userEmail);
+      document.getElementById("username").textContent = currentUser?.name || "User";
+    }
+
+    function logout() {
+      localStorage.removeItem("loggedInUser");
+      alert("You have been logged out.");
+      window.location.href = "login.html";
+    }
+  </script>
+  
+  <div style="text-align: center; margin-top: 40px;">
+  <h3>📞 Need Help? Contact Customer Support</h3>
+
+  <!-- WhatsApp Support -->
+  <p>
+    <a 
+      href="https://wa.me/233554263293" 
+      target="_blank" 
+      style="text-decoration: none; color: white; background-color: #25D366; padding: 12px 20px; border-radius: 8px; display: inline-block; margin: 10px;"
+    >
+      💬 Chat on WhatsApp
+    </a>
+  </p>
+
+  <!-- Email Support -->
+  <p>
+    <a 
+      href="mailto:Kwabenaemma0554263293@gmail.com" 
+      style="text-decoration: none; color: white; background-color: #0072c6; padding: 12px 20px; border-radius: 8px; display: inline-block; margin: 10px;"
+    >
+      📧 Send Email Support
+    </a>
+  </p>
+</div>
+</body>
+</html>
